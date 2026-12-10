@@ -10,7 +10,7 @@
     --border-radius-small: 2px !important;
     --border-radius-medium: 3px !important;
     --border-radius-xlarge: 6px !important;
-    --panel-border-radius: 4px !important;
+    --panel-border-radius: 4px !important;   
     
     --toolbox-background-image: none !important;
 }
@@ -68,17 +68,19 @@
         margin-right: 4px !important;
     }
 
-    &:has(#urlbar:focus-within) {
+    /* Don't extend the bar when it's just a new tab */
+    &:has(#urlbar[open]) {
       #urlbar,
       #urlbar[breakout][breakout-extend] {
-        width: 1280px !important;
-        min-width: 1280px !important;
+        width: 1120px !important;
+        min-width: 1120px !important;
       }
+
       .urlbarView {
-        margin-top: 0px !important;
-        margin-left: 0px !important;
+        margin-top: 0 !important;
+        margin-left: 0 !important;
         border-radius: 0 !important;
-        width: 1275px !important;
+        width: 1120px !important;
       }
     }
 
@@ -100,25 +102,7 @@
         margin-left: 3px !important;
     }
 
-    &:has(.tabbrowser-tab[label="New Tab"][selected], [label="New Private Tab"][selected]) {
-        .urlbar-input-container {
-            margin-left: -4px !important;
-        }
-
-        #urlbar[breakout-extend] {
-            margin-top: 34px !important;
-        }
-
-        &:not(:has(#urlbar[breakout-extend])) {
-            #nav-bar {
-                margin-right: auto !important;
-            }
-
-            #urlbar {
-                margin-bottom: 1x !important;
-            }
-        }
-    }
+   
 
     &:has#navigator-toolbox:has(.tabbrowser-tab[selected]:hover) {
         #nav-bar {
@@ -369,12 +353,6 @@
     display: none !important;
 }
 
-#tabbrowser-tabs .close-icon {
-    padding: 1px !important;
-    width: 14px !important;
-    height: 14px !important;
-    margin-top: 2px !important;
-}
 
 #tabbrowser-tabs .tab-close-button:hover {
     background-color: rgb(182, 21, 35) !important;
@@ -404,6 +382,9 @@
     .titlebar-button.titlebar-max,
     .titlebar-button.titlebar-close {
         width: 8px !important;
+    }
+    .titlebar-button.titlebar-min {
+        margin-left: 30px !important;
     }
 }
 
@@ -532,7 +513,7 @@ menuitem#context-stripOnShareLink::before {
 /******/
 
 #identity-box {
-    margin-inline-start: 3 !important;
+    margin-inline-start: 3px !important;
 }
 
 
